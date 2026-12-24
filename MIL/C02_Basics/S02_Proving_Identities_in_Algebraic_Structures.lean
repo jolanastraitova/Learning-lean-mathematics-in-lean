@@ -53,14 +53,25 @@ theorem neg_add_cancel_left (a b : R) : -a + (a + b) = b := by
   rw [← add_assoc, neg_add_cancel, zero_add]
 
 -- Prove these:
+-- ring axioms:
+-- #check (add_assoc : ∀ a b c : R, a + b + c = a + (b + c))
+-- #check (add_comm : ∀ a b : R, a + b = b + a)
+-- #check (zero_add : ∀ a : R, 0 + a = a)
+-- #check (neg_add_cancel : ∀ a : R, -a + a = 0)
+-- #check (mul_assoc : ∀ a b c : R, a * b * c = a * (b * c))
+-- #check (mul_one : ∀ a : R, a * 1 = a)
+-- #check (one_mul : ∀ a : R, 1 * a = a)
+-- #check (mul_add : ∀ a b c : R, a * (b + c) = a * b + a * c)
+-- #check (add_mul : ∀ a b c : R, (a + b) * c = a * c + b * c)
+
 theorem add_neg_cancel_right (a b : R) : a + b + -b = a := by
-  sorry
+  rw [add_assoc, add_comm b, neg_add_cancel, add_comm, zero_add]
 
 theorem add_left_cancel {a b c : R} (h : a + b = a + c) : b = c := by
-  sorry
+  rw [<- MyRing.add_neg_cancel_right b a, <- MyRing.add_neg_cancel_right c a, add_comm b a, add_comm c a, h]
 
 theorem add_right_cancel {a b c : R} (h : a + b = c + b) : a = c := by
-  sorry
+  rw [<- MyRing.neg_add_cancel_left b c, add_comm b c,<- h, add_comm a b, neg_add_cancel_left]
 
 theorem mul_zero (a : R) : a * 0 = 0 := by
   have h : a * 0 + a * 0 = a * 0 + 0 := by
@@ -68,20 +79,23 @@ theorem mul_zero (a : R) : a * 0 = 0 := by
   rw [add_left_cancel h]
 
 theorem zero_mul (a : R) : 0 * a = 0 := by
-  sorry
+  have h : 0 * a + 0 * a = 0 * a + 0 := by
+    rw [<- add_mul, add_zero, add_zero]
+  rw [add_left_cancel h]
 
 theorem neg_eq_of_add_eq_zero {a b : R} (h : a + b = 0) : -a = b := by
-  sorry
+  rw [<- add_zero b, <- add_neg_cancel a, <- add_assoc, add_comm b a, h, zero_add]
 
 theorem eq_neg_of_add_eq_zero {a b : R} (h : a + b = 0) : a = -b := by
-  sorry
+  rw [<- add_zero a, <- add_neg_cancel b, <- add_assoc, h, zero_add]
 
 theorem neg_zero : (-0 : R) = 0 := by
   apply neg_eq_of_add_eq_zero
   rw [add_zero]
 
 theorem neg_neg (a : R) : - -a = a := by
-  sorry
+  apply neg_eq_of_add_eq_zero
+  rw [neg_add_cancel]
 
 end MyRing
 
@@ -103,14 +117,17 @@ example (a b : ℝ) : a - b = a + -b := by
 namespace MyRing
 variable {R : Type*} [Ring R]
 
+theorem example1 (a b : R) : a - b = a + -b :=
+  sub_eq_add_neg a b
+
 theorem self_sub (a : R) : a - a = 0 := by
-  sorry
+  rw [example1, add_comm, neg_add_cancel]
 
 theorem one_add_one_eq_two : 1 + 1 = (2 : R) := by
   norm_num
 
 theorem two_mul (a : R) : 2 * a = a + a := by
-  sorry
+  rw [<- one_add_one_eq_two, add_mul, one_mul]
 
 end MyRing
 
@@ -144,4 +161,3 @@ theorem mul_inv_rev (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹ := by
 end MyGroup
 
 end
-

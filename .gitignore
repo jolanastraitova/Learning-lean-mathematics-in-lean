@@ -1,6 +1,19 @@
-/.vscode
-/build
-/lake-packages
-.lake
-/.cache
+# Lean build artifacts and downloaded dependencies
+.lake/
+
+# Lean temporary files
+*.olean
+*.ilean
+*.c
+*.o
+*.a
+
+# Editor and operating system files
+.vscode/
 .DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*~

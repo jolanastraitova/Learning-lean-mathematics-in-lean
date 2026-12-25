@@ -1,6 +1,7 @@
 module
 public import MIL.Common
 public import Mathlib.Basic.Real.Basic
+import Mathlib.Order.Defs.LinearOrder
 
 namespace C02S04
 
@@ -10,6 +11,13 @@ variable (a b c d : ℝ)
 #check (min_le_left a b : min a b ≤ a)
 #check (min_le_right a b : min a b ≤ b)
 #check (le_min : c ≤ a → c ≤ b → c ≤ min a b)
+
+#check (max_ge_left a b : a ≤ max a b)
+#check (left_le_max a b : a ≤ max a b)
+#check (le_right_max a b : b ≤ max a b)
+#check (max_le : a ≤ c → b ≤ c → max a b ≤ c)
+
+#check (le_antisymm : a ≤ b → b ≤ a → a = b)
 
 example : min a b = min b a := by
   apply le_antisymm
@@ -40,7 +48,12 @@ example : min a b = min b a := by
     apply min_le_left
 
 example : max a b = max b a := by
-  sorry
+  apply le_antisymm
+  repeat
+    apply max_le
+    apply left_le_max
+    apply le_right_max
+
 example : min (min a b) c = min a (min b c) := by
   sorry
 theorem aux : min a b + c ≤ min (a + c) (b + c) := by
@@ -81,5 +94,3 @@ variable (m n : ℕ)
 example : Nat.gcd m n = Nat.gcd n m := by
   sorry
 end
-
-
